@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bash/Shell Command Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', Consolas, Monaco, monospace;
+            line-height: 1.4;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            break-inside: avoid;
+        }
+        
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #3498db;
+            padding-bottom: 3px;
+        }
+        
+        .command-list {
+            list-style: none;
+        }
+        
+        .command-list li {
+            margin: 3px 0;
+            padding: 3px 6px;
+            background: #ffffff;
+            border-radius: 3px;
+            border-left: 2px solid #e74c3c;
+            transition: background-color 0.2s ease;
+            font-size: 0.75rem;
+            line-height: 1.2;
+        }
+        
+        .command-list li:hover {
+            background: #ecf0f1;
+        }
+        
+        .command {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .arrow {
+            color: #7f8c8d;
+            margin: 0 4px;
+        }
+        
+        .description {
+            color: #2c3e50;
+        }
+        
+        .keyboard-shortcut {
+            background: #34495e;
+            color: white;
+            padding: 1px 4px;
+            border-radius: 2px;
+            font-size: 0.7em;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+        
+        .tip {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+            color: #0c5460;
+        }
+        
+
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .print-button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                background: white;
+                padding: 15px;
+            }
+            
+            .print-button {
+                display: none;
+            }
+            
+            .section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">📄 Print</button>
+    
+    <div class="container">
+        <h1>🐚 Bash/Shell Command Cheat Sheet</h1>
+        
+        <div class="grid">
+            <div class="section">
+                <h2>📁 Navigation & Inspection</h2>
+                <ul class="command-list">
+                    <li><span class="command">ls</span>, <span class="command">ls -l</span>, <span class="command">ls -a</span> <span class="arrow">→</span> <span class="description">list files</span></li>
+                    <li><span class="command">cd</span> <span class="arrow">→</span> <span class="description">change directory</span></li>
+                    <li><span class="command">pwd</span> <span class="arrow">→</span> <span class="description">print current directory</span></li>
+                    <li><span class="command">cat file</span> <span class="arrow">→</span> <span class="description">view file contents</span></li>
+                    <li><span class="command">head</span> / <span class="command">tail file</span> <span class="arrow">→</span> <span class="description">view start/end</span></li>
+                    <li><span class="command">less</span>, <span class="command">more file</span> <span class="arrow">→</span> <span class="description">scroll through files</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🔍 Searching & Finding</h2>
+                <ul class="command-list">
+                    <li><span class="command">grep 'pattern' file</span> <span class="arrow">→</span> <span class="description">search text</span></li>
+                    <li><span class="command">find . -name "*.txt"</span> <span class="arrow">→</span> <span class="description">find by name</span></li>
+                    <li><span class="command">find . -type f / -type d</span> <span class="arrow">→</span> <span class="description">find by type</span></li>
+                    <li><span class="command">find . -size +1M</span> <span class="arrow">→</span> <span class="description">find by size</span></li>
+                    <li><span class="command">find . -mtime -7</span> <span class="arrow">→</span> <span class="description">find by mod time</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>⚙️ Processes & Jobs</h2>
+                <ul class="command-list">
+                    <li><span class="command">ps</span>, <span class="command">ps aux</span> <span class="arrow">→</span> <span class="description">list processes</span></li>
+                    <li><span class="command">top</span> / <span class="command">htop</span> <span class="arrow">→</span> <span class="description">process monitor</span></li>
+                    <li><span class="command">kill PID</span> <span class="arrow">→</span> <span class="description">stop process</span></li>
+                    <li><span class="command">jobs</span> <span class="arrow">→</span> <span class="description">list background jobs</span></li>
+                    <li><span class="command">fg</span> / <span class="command">bg</span> <span class="arrow">→</span> <span class="description">foreground/background</span></li>
+                    <li><span class="command">&</span> <span class="arrow">→</span> <span class="description">run in background</span></li>
+                    <li><span class="keyboard-shortcut">Ctrl+Z</span> <span class="arrow">→</span> <span class="description">stop process</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🔄 Redirection & Piping</h2>
+                <ul class="command-list">
+                    <li><span class="command">></span> <span class="arrow">→</span> <span class="description">redirect stdout (overwrite)</span></li>
+                    <li><span class="command">>></span> <span class="arrow">→</span> <span class="description">append stdout</span></li>
+                    <li><span class="command">2></span> <span class="arrow">→</span> <span class="description">redirect stderr</span></li>
+                    <li><span class="command">&></span> <span class="arrow">→</span> <span class="description">redirect both</span></li>
+                    <li><span class="command">|</span> <span class="arrow">→</span> <span class="description">pipe output</span></li>
+                    <li><span class="command">|&</span> <span class="arrow">→</span> <span class="description">pipe stdout & stderr</span></li>
+                    <li><span class="command">/dev/null</span> <span class="arrow">→</span> <span class="description">discard output</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🏷️ Aliases</h2>
+                <ul class="command-list">
+                    <li><span class="command">alias ll='ls -l'</span> <span class="arrow">→</span> <span class="description">create alias</span></li>
+                    <li><span class="command">unalias ll</span> <span class="arrow">→</span> <span class="description">remove alias</span></li>
+                    <li><span class="command">alias</span> <span class="arrow">→</span> <span class="description">list aliases</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📚 History Shortcuts</h2>
+                <ul class="command-list">
+                    <li><span class="command">!!</span> <span class="arrow">→</span> <span class="description">repeat previous command</span></li>
+                    <li><span class="command">!$</span> <span class="arrow">→</span> <span class="description">last argument</span></li>
+                    <li><span class="command">!#:N</span> <span class="arrow">→</span> <span class="description">nth argument</span></li>
+                    <li><span class="keyboard-shortcut">Ctrl+R</span> <span class="arrow">→</span> <span class="description">search history</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📂 File Operations</h2>
+                <ul class="command-list">
+                    <li><span class="command">cp file dest/</span> <span class="arrow">→</span> <span class="description">copy file</span></li>
+                    <li><span class="command">cp -r folder dest/</span> <span class="arrow">→</span> <span class="description">copy folder</span></li>
+                    <li><span class="command">mv file dest/</span> <span class="arrow">→</span> <span class="description">move/rename</span></li>
+                    <li><span class="command">rm file</span> <span class="arrow">→</span> <span class="description">remove file</span></li>
+                    <li><span class="command">rm -r folder</span> <span class="arrow">→</span> <span class="description">remove folder</span></li>
+                    <li><span class="command">split file</span> <span class="arrow">→</span> <span class="description">divide file</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🔤 Sorting & Unique</h2>
+                <ul class="command-list">
+                    <li><span class="command">sort file</span> <span class="arrow">→</span> <span class="description">sort alphabetically</span></li>
+                    <li><span class="command">sort -n file</span> <span class="arrow">→</span> <span class="description">sort numerically</span></li>
+                    <li><span class="command">sort -k2 file</span> <span class="arrow">→</span> <span class="description">sort by column</span></li>
+                    <li><span class="command">uniq</span> <span class="arrow">→</span> <span class="description">remove duplicates</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>💬 Quoting & Expansion</h2>
+                <ul class="command-list">
+                    <li><span class="command">'single quotes'</span> <span class="arrow">→</span> <span class="description">literal text</span></li>
+                    <li><span class="command">"double quotes"</span> <span class="arrow">→</span> <span class="description">allow substitution</span></li>
+                    <li><span class="command">*, ?, [ ], **</span> <span class="arrow">→</span> <span class="description">pattern matching</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🔧 Essential Variables</h2>
+                <ul class="command-list">
+                    <li><span class="command">$HOME</span> <span class="arrow">→</span> <span class="description">home directory</span></li>
+                    <li><span class="command">$PWD</span> <span class="arrow">→</span> <span class="description">current directory</span></li>
+                    <li><span class="command">$OLDPWD</span> <span class="arrow">→</span> <span class="description">previous directory</span></li>
+                    <li><span class="command">$PATH</span> <span class="arrow">→</span> <span class="description">command search paths</span></li>
+                    <li><span class="command">$?</span> <span class="arrow">→</span> <span class="description">exit status</span></li>
+                    <li><span class="command">$!</span> <span class="arrow">→</span> <span class="description">last background PID</span></li>
+                    <li><span class="command">$_</span> <span class="arrow">→</span> <span class="description">last argument</span></li>
+                    <li><span class="command">$RANDOM</span> / <span class="command">$SECONDS</span> <span class="arrow">→</span> <span class="description">random/uptime</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🎨 Prompt & Brace Expansion</h2>
+                <ul class="command-list">
+                    <li><span class="command">PS1="[\u@\h \w]$ "</span> <span class="arrow">→</span> <span class="description">custom prompt</span></li>
+                    <li><span class="command">mkdir folder{1..3}</span> <span class="arrow">→</span> <span class="description">multiple folders</span></li>
+                    <li><span class="command">touch file{A,B,C}.txt</span> <span class="arrow">→</span> <span class="description">multiple files</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🔢 Quick Math</h2>
+                <ul class="command-list">
+                    <li><span class="command">(( 1 + 2 ))</span> <span class="arrow">→</span> <span class="description">simple arithmetic</span></li>
+                    <li><span class="command">expr 1 + 2</span> <span class="arrow">→</span> <span class="description">old-school arithmetic</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📡 File Transfer</h2>
+                <ul class="command-list">
+                    <li><span class="command">scp source user@host:/path</span> <span class="arrow">→</span> <span class="description">send file</span></li>
+                    <li><span class="command">scp user@host:/path/file .</span> <span class="arrow">→</span> <span class="description">download file</span></li>
+                    <li><span class="command">scp file1 file2 user@host:/path</span> <span class="arrow">→</span> <span class="description">multiple files</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>🛤️ PATH Management</h2>
+                <ul class="command-list">
+                    <li><span class="command">echo $PATH</span> <span class="arrow">→</span> <span class="description">view PATH</span></li>
+                    <li><span class="command">export PATH=$PATH:/new/path</span> <span class="arrow">→</span> <span class="description">add to PATH</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>⏰ Date & Time</h2>
+                <ul class="command-list">
+                    <li><span class="command">date</span> <span class="arrow">→</span> <span class="description">current date/time</span></li>
+                    <li><span class="command">mytime=$(date +%H:%M:%S)</span> <span class="arrow">→</span> <span class="description">store time</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>📶 Signals & Traps</h2>
+                <ul class="command-list">
+                    <li><span class="command">trap 'echo Int; exit' SIGINT</span> <span class="arrow">→</span> <span class="description">catch Ctrl+C</span></li>
+                    <li><span class="command">trap 'rm tmp' EXIT</span> <span class="arrow">→</span> <span class="description">cleanup on exit</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>✂️ Cut & Field Extraction</h2>
+                <ul class="command-list">
+                    <li><span class="command">cut -d',' -f1 file</span> <span class="arrow">→</span> <span class="description">first column</span></li>
+                    <li><span class="command">cut -d',' -f2-4 file</span> <span class="arrow">→</span> <span class="description">columns 2–4</span></li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>⌨️ Keyboard Shortcuts</h2>
+                <ul class="command-list">
+                    <li><span class="keyboard-shortcut">Ctrl+A/E</span> <span class="arrow">→</span> <span class="description">start/end of line</span></li>
+                    <li><span class="keyboard-shortcut">Ctrl+K/U</span> <span class="arrow">→</span> <span class="description">kill to end/start</span></li>
+                    <li><span class="keyboard-shortcut">Ctrl+R</span> <span class="arrow">→</span> <span class="description">reverse search</span></li>
+                    <li><span class="keyboard-shortcut">Ctrl+Z</span>, <span class="command">fg</span>, <span class="command">bg</span> <span class="arrow">→</span> <span class="description">job control</span></li>
+                </ul>
+            </div>
+            
+            <div class="section warning">
+                <h2>⚠️ Tips & Warnings</h2>
+                <ul class="command-list">
+                    <li>Avoid <span class="command">eval</span> (security risk)</li>
+                    <li><span class="command">var=value</span> not <span class="command">var = value</span></li>
+                    <li>Use <span class="command">set -e</span> to stop on errors</li>
+                    <li><span class="command">IFS</span> → leave default usually</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
